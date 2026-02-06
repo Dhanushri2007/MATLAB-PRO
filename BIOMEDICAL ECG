@@ -1,0 +1,15 @@
+clc;
+clear;
+close all;
+fs = 500;             
+t = 0:1/fs:1;         
+heart_rate = 72;      
+f = heart_rate/60;    
+ecg_signal = 0.5*sin(2*pi*f*t) +  1.0*sin(2*pi*2*f*t).^3 +0.3*sin(2*pi*0.5*f*t);       
+ecg_noisy = ecg_signal + 0.05*randn(size(t));
+figure;
+plot(t, ecg_noisy, 'b', 'LineWidth', 1.5);
+xlabel('Time (seconds)');
+ylabel('Amplitude (mV)');
+title('Simple Simulated Biomedical ECG Signal');
+grid on;
